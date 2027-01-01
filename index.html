@@ -32,9 +32,9 @@ body.finished .done{display:block}
 <h1>Goodbye, <span>2026.</span></h1>
 <p class="subtitle">The countdown to a brand new year</p>
 <section class="countdown" aria-label="Seconds remaining until 2027">
-<div class="unit"><div class="number" id="seconds">0</div><div class="label">Seconds</div></div>
+<div class="unit"><div class="number" id="seconds">0</div></div>
 </section>
-<div class="done">Happy New Year<br>2027 ✦</div>
+
 </main>
 <script>
 const target=new Date('2027-01-01T00:00:00');
@@ -42,18 +42,18 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 function tick(){
  let ms=Math.max(0,target-Date.now());
- if(ms===0){document.body.classList.add('finished');return}
+ if(ms===0){$('seconds').textContent='0';return}
  $('seconds').textContent=Math.ceil(ms/1000).toLocaleString('en-US');
 }
 tick();setInterval(tick,200);
 const canvas=$('sky'),ctx=canvas.getContext('2d');let w,h,stars=[],bursts=[];
 function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight;stars=Array.from({length:155},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.25,a:Math.random()*.7+.25}))}
 addEventListener('resize',resize);resize();
-function burst(){let x=Math.random()*w,y=Math.random()*h*.58+30,hue=[39,45,205,270][Math.floor(Math.random()*4)];for(let i=0;i<48;i++){let a=Math.PI*2*i/48,s=Math.random()*2+1.2;bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*35,max:100,hue})}}
+function burst(){let x=Math.random()*w,y=Math.random()*h*.58+30,hue=[39,45,205,270][Math.floor(Math.random()*4)];for(let i=0;i<48;i++){let a=Math.PI*2*i/48,s=Math.random()*.65+.4;bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:150+Math.random()*45,max:195,hue})}}
 let last=0;
 function draw(t){ctx.clearRect(0,0,w,h);for(const s of stars){ctx.globalAlpha=s.a*(.75+.25*Math.sin(t/900+s.x));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}
-if(t-last>1250){burst();last=t}
-bursts=bursts.filter(p=>p.life>0);for(const p of bursts){p.x+=p.vx;p.y+=p.vy;p.vy+=.012;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max)*.16;ctx.fillStyle='hsl('+p.hue+' 85% 72%)';ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,Math.PI*2);ctx.fill()}
+if(t-last>1900){burst();last=t}
+bursts=bursts.filter(p=>p.life>0);for(const p of bursts){p.x+=p.vx;p.y+=p.vy;p.vy+=.003;p.vx*=.995;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max)*.16;ctx.fillStyle='hsl('+p.hue+' 85% 72%)';ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,Math.PI*2);ctx.fill()}
 ctx.globalAlpha=1;requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
 </script>

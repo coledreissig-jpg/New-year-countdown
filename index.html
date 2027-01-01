@@ -15,12 +15,10 @@ main{position:relative;z-index:1;width:min(900px,92vw);text-align:center;padding
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(48px,10vw,100px);letter-spacing:-.055em;line-height:.98;margin:24px 0 14px}
 h1 span{color:var(--gold);font-style:italic}
 .subtitle{color:var(--muted);font-size:clamp(13px,2vw,16px);letter-spacing:.08em;margin:0 0 52px}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,3vw,28px);max-width:760px;margin:auto}
-.unit{padding:22px 8px 18px;border:1px solid rgba(244,203,117,.19);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:18px;box-shadow:0 16px 60px rgba(0,0,0,.16);backdrop-filter:blur(8px)}
-.number{font-variant-numeric:tabular-nums;font-size:clamp(38px,8vw,76px);font-weight:300;letter-spacing:-.07em;line-height:1.1}
+.countdown{display:grid;grid-template-columns:1fr;max-width:300px;margin:auto}
+.unit{padding:28px 8px 22px;border:1px solid rgba(244,203,117,.19);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:18px;box-shadow:0 16px 60px rgba(0,0,0,.16);backdrop-filter:blur(8px)}
+.number{font-variant-numeric:tabular-nums;font-size:clamp(48px,10vw,88px);font-weight:300;letter-spacing:-.07em;line-height:1.1}
 .label{margin-top:10px;color:var(--gold);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
-.footer{margin-top:46px;color:#777786;font-size:11px;letter-spacing:.12em}
-.footer b{color:#d8c49a;font-weight:500}
 .done{display:none;font-family:Georgia,serif;font-size:clamp(45px,10vw,92px);color:var(--gold);margin:30px 0}
 body.finished .countdown,body.finished .subtitle{display:none}
 body.finished .done{display:block}
@@ -33,14 +31,10 @@ body.finished .done{display:block}
 <div class="eyebrow">A new chapter begins</div>
 <h1>Goodbye, <span>2026.</span></h1>
 <p class="subtitle">The countdown to a brand new year</p>
-<section class="countdown" aria-label="Time remaining until 2027">
-<div class="unit"><div class="number" id="days">00</div><div class="label">Days</div></div>
-<div class="unit"><div class="number" id="hours">00</div><div class="label">Hours</div></div>
-<div class="unit"><div class="number" id="minutes">00</div><div class="label">Minutes</div></div>
-<div class="unit"><div class="number" id="seconds">00</div><div class="label">Seconds</div></div>
+<section class="countdown" aria-label="Seconds remaining until 2027">
+<div class="unit"><div class="number" id="seconds">0</div><div class="label">Seconds</div></div>
 </section>
 <div class="done">Happy New Year<br>2027 ✦</div>
-<div class="footer">HERE'S TO WHAT'S NEXT <b>✦</b> 2027</div>
 </main>
 <script>
 const target=new Date('2027-01-01T00:00:00');
@@ -49,10 +43,7 @@ const pad=n=>String(n).padStart(2,'0');
 function tick(){
  let ms=Math.max(0,target-Date.now());
  if(ms===0){document.body.classList.add('finished');return}
- $('days').textContent=pad(Math.floor(ms/86400000));
- $('hours').textContent=pad(Math.floor(ms/3600000)%24);
- $('minutes').textContent=pad(Math.floor(ms/60000)%60);
- $('seconds').textContent=pad(Math.floor(ms/1000)%60);
+ $('seconds').textContent=Math.ceil(ms/1000).toLocaleString('en-US');
 }
 tick();setInterval(tick,200);
 const canvas=$('sky'),ctx=canvas.getContext('2d');let w,h,stars=[],bursts=[];

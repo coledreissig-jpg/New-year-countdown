@@ -11,26 +11,23 @@
 body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#090b16 0%,#03040a 55%,#010207 100%);color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;z-index:1;width:min(900px,92vw);text-align:center;padding:40px 0}
-.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(48px,10vw,100px);letter-spacing:-.055em;line-height:.98;margin:24px 0 14px}
 h1 span{color:var(--gold);font-style:italic}
-.subtitle{color:var(--muted);font-size:clamp(13px,2vw,16px);letter-spacing:.08em;margin:0 0 52px}
+
 .countdown{display:grid;grid-template-columns:1fr;max-width:300px;margin:auto}
 .unit{padding:10px 8px 12px;border:0;background:transparent;border-radius:0;box-shadow:none;backdrop-filter:none}
 .number{font-variant-numeric:tabular-nums;font-size:clamp(48px,10vw,88px);font-weight:300;letter-spacing:-.07em;line-height:1.1}
 .label{margin-top:10px;color:var(--gold);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
-.done{display:none;font-family:Georgia,serif;font-size:clamp(45px,10vw,92px);color:var(--gold);margin:30px 0}
-body.finished .countdown{display:none}
-body.finished .done{display:block}
-@media(max-width:520px){main{padding:24px 0}.subtitle{margin-bottom:35px}.unit{padding:10px 3px}.label{font-size:8px;letter-spacing:.17em}}
+
+
+
+@media(max-width:520px){main{padding:24px 0}.unit{padding:10px 3px}.label{font-size:8px;letter-spacing:.17em}}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
 <main>
-<div class="eyebrow">A new chapter begins</div>
-<h1>Goodbye, <span>2026.</span></h1>
-<p class="subtitle">The countdown to a brand new year</p>
 <section class="countdown" aria-label="Seconds remaining until 2027">
 <div class="unit"><div class="number" id="seconds">0</div></div>
 </section>

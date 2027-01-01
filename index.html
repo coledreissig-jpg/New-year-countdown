@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090f">
+<title>New Year Countdown — 2027</title>
+<style>
+:root{color-scheme:dark;--gold:#f4cb75;--muted:#a5a4b0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#222033 0%,#10111c 42%,#07080e 100%);color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1;width:min(900px,92vw);text-align:center;padding:40px 0}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(48px,10vw,100px);letter-spacing:-.055em;line-height:.98;margin:24px 0 14px}
+h1 span{color:var(--gold);font-style:italic}
+.subtitle{color:var(--muted);font-size:clamp(13px,2vw,16px);letter-spacing:.08em;margin:0 0 52px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,3vw,28px);max-width:760px;margin:auto}
+.unit{padding:22px 8px 18px;border:1px solid rgba(244,203,117,.19);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:18px;box-shadow:0 16px 60px rgba(0,0,0,.16);backdrop-filter:blur(8px)}
+.number{font-variant-numeric:tabular-nums;font-size:clamp(38px,8vw,76px);font-weight:300;letter-spacing:-.07em;line-height:1.1}
+.label{margin-top:10px;color:var(--gold);font-size:10px;letter-spacing:.3em;text-transform:uppercase}
+.footer{margin-top:46px;color:#777786;font-size:11px;letter-spacing:.12em}
+.footer b{color:#d8c49a;font-weight:500}
+.done{display:none;font-family:Georgia,serif;font-size:clamp(45px,10vw,92px);color:var(--gold);margin:30px 0}
+body.finished .countdown,body.finished .subtitle{display:none}
+body.finished .done{display:block}
+@media(max-width:520px){main{padding:24px 0}.subtitle{margin-bottom:35px}.unit{padding:18px 3px 15px;border-radius:13px}.label{font-size:8px;letter-spacing:.17em}.footer{margin-top:34px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+<div class="eyebrow">A new chapter begins</div>
+<h1>Goodbye, <span>2026.</span></h1>
+<p class="subtitle">The countdown to a brand new year</p>
+<section class="countdown" aria-label="Time remaining until 2027">
+<div class="unit"><div class="number" id="days">00</div><div class="label">Days</div></div>
+<div class="unit"><div class="number" id="hours">00</div><div class="label">Hours</div></div>
+<div class="unit"><div class="number" id="minutes">00</div><div class="label">Minutes</div></div>
+<div class="unit"><div class="number" id="seconds">00</div><div class="label">Seconds</div></div>
+</section>
+<div class="done">Happy New Year<br>2027 ✦</div>
+<div class="footer">HERE'S TO WHAT'S NEXT <b>✦</b> 2027</div>
+</main>
+<script>
+const target=new Date('2027-01-01T00:00:00');
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+ let ms=Math.max(0,target-Date.now());
+ if(ms===0){document.body.classList.add('finished');return}
+ $('days').textContent=pad(Math.floor(ms/86400000));
+ $('hours').textContent=pad(Math.floor(ms/3600000)%24);
+ $('minutes').textContent=pad(Math.floor(ms/60000)%60);
+ $('seconds').textContent=pad(Math.floor(ms/1000)%60);
+}
+tick();setInterval(tick,200);
+const canvas=$('sky'),ctx=canvas.getContext('2d');let w,h,stars=[],bursts=[];
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight;stars=Array.from({length:100},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.25,a:Math.random()*.55+.15}))}
+addEventListener('resize',resize);resize();
+function burst(){let x=Math.random()*w,y=Math.random()*h*.58+30,hue=[39,45,205,270][Math.floor(Math.random()*4)];for(let i=0;i<48;i++){let a=Math.PI*2*i/48,s=Math.random()*2+1.2;bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*35,max:100,hue})}}
+let last=0;
+function draw(t){ctx.clearRect(0,0,w,h);for(const s of stars){ctx.globalAlpha=s.a*(.75+.25*Math.sin(t/900+s.x));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}
+if(t-last>1250){burst();last=t}
+bursts=bursts.filter(p=>p.life>0);for(const p of bursts){p.x+=p.vx;p.y+=p.vy;p.vy+=.012;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.hue+' 85% 72%)';ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,Math.PI*2);ctx.fill()}
+ctx.globalAlpha=1;requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
